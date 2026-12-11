@@ -77,7 +77,7 @@ def generate_video(
     - lora_rank (int): The rank of the LoRA weights.
     - output_path (str): The path where the generated video will be saved.
     - num_inference_steps (int): Number of steps for the inference process. More steps can result in better quality.
-    - num_frames (int): Number of frames to generate. CogVideoX1.0 generates 49 frames for 6 seconds at 8 fps, while CogVideoX1.5 produces either 81 or 161 frames, corresponding to 5 seconds or 10 seconds at 16 fps.
+    - num_frames (int): Number of frames to generate for t2v or i2v. CogVideoX1.0 generates 49 frames for 6 seconds at 8 fps, while CogVideoX1.5 produces either 81 or 161 frames, corresponding to 5 seconds or 10 seconds at 16 fps. For v2v, the input video determines the frame count.
     - width (int): The width of the generated video, applicable only for CogVideoX1.5-5B-I2V
     - height (int): The height of the generated video, applicable only for CogVideoX1.5-5B-I2V
     - guidance_scale (float): The scale for classifier-free guidance. Higher values can lead to better alignment with the prompt.
@@ -187,7 +187,6 @@ def generate_video(
             video=video,  # The path of the video to be used as the background of the video
             num_videos_per_prompt=num_videos_per_prompt,
             num_inference_steps=num_inference_steps,
-            num_frames=num_frames,
             use_dynamic_cfg=True,
             guidance_scale=guidance_scale,
             generator=torch.Generator().manual_seed(seed),  # Set the seed for reproducibility
@@ -226,7 +225,10 @@ if __name__ == "__main__":
     )
     parser.add_argument("--num_inference_steps", type=int, default=50, help="Inference steps")
     parser.add_argument(
-        "--num_frames", type=int, default=81, help="Number of steps for the inference process"
+        "--num_frames",
+        type=int,
+        default=81,
+        help="Number of frames to generate for t2v or i2v; v2v uses the input video's frame count",
     )
     parser.add_argument("--width", type=int, default=None, help="The width of the generated video")
     parser.add_argument(
